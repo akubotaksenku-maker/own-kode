@@ -1,251 +1,362 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RISXZZ • OWNER CODE VAULT</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            background: #0a0a0a; 
-            color: #00ff41; 
-            font-family: 'Courier New', monospace;
+        /* ─── RESET & FONT ─── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #0a1128 0%, #0d1b3e 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-        }
-        .container {
-            max-width: 900px;
-            width: 100%;
-            padding: 30px;
-            border: 2px solid #00ff41;
-            border-radius: 15px;
-            background: rgba(0,0,0,0.9);
-            box-shadow: 0 0 50px rgba(0,255,65,0.1);
-        }
-        .header {
-            text-align: center;
-            border-bottom: 1px solid #00ff41;
-            padding-bottom: 20px;
-            margin-bottom: 20px;
-        }
-        .header h1 { font-size: 28px; text-shadow: 0 0 20px #00ff41; }
-        .header .sub { color: #888; font-size: 12px; }
-        .status { color: #00ff41; animation: blink 1s infinite; }
-        @keyframes blink { 50% { opacity: 0; } }
-        
-        .code-box {
-            background: #111;
-            border: 1px solid #00ff41;
             padding: 20px;
-            border-radius: 10px;
-            margin: 15px 0;
-            font-size: 14px;
-            word-break: break-all;
         }
-        .code-box .label { color: #888; font-size: 11px; text-transform: uppercase; }
-        .code-box .value { color: #00ff41; font-size: 18px; font-weight: bold; margin: 5px 0; }
-        .code-box .expired { color: #ff0044; }
-        .code-box .active { color: #00ff41; }
-        
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin: 15px 0;
-        }
-        
-        .btn {
-            background: transparent;
-            border: 1px solid #00ff41;
-            color: #00ff41;
-            padding: 12px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 14px;
-            transition: all 0.3s;
+        /* ─── CARD UTAMA ─── */
+        .vault {
+            max-width: 820px;
             width: 100%;
+            background: rgba(18, 34, 78, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 32px 28px;
+            border: 1px solid rgba(64, 128, 255, 0.25);
+            box-shadow: 0 20px 60px rgba(0, 40, 120, 0.6);
+            transition: all 0.3s ease;
+        }
+        /* ─── HEADER ─── */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(64, 128, 255, 0.2);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #7aa9ff;
+            letter-spacing: 1px;
+        }
+        .header h1 span {
+            color: #ffffff;
+        }
+        .badge {
+            background: rgba(64, 128, 255, 0.15);
+            border: 1px solid #4080ff;
+            color: #7aa9ff;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        /* ─── GRID GENERATE ─── */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .btn {
+            background: rgba(64, 128, 255, 0.08);
+            border: 1px solid rgba(64, 128, 255, 0.3);
+            color: #b6d0ff;
+            padding: 14px 8px;
+            border-radius: 60px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            backdrop-filter: blur(4px);
         }
         .btn:hover {
-            background: #00ff41;
-            color: #000;
-            box-shadow: 0 0 30px rgba(0,255,65,0.3);
+            background: rgba(64, 128, 255, 0.2);
+            border-color: #4080ff;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(64, 128, 255, 0.2);
+            transform: translateY(-2px);
         }
-        .btn-danger { border-color: #ff0044; color: #ff0044; }
-        .btn-danger:hover { background: #ff0044; color: #000; }
-        .btn-warning { border-color: #ffaa00; color: #ffaa00; }
-        .btn-warning:hover { background: #ffaa00; color: #000; }
-        
-        input, textarea {
-            background: #111;
-            border: 1px solid #333;
-            color: #00ff41;
-            padding: 10px 15px;
-            border-radius: 8px;
-            width: 100%;
-            font-family: inherit;
-            font-size: 14px;
+        .btn-danger {
+            border-color: rgba(255, 70, 70, 0.3);
+            color: #ff8a8a;
         }
-        input:focus, textarea:focus {
+        .btn-danger:hover {
+            border-color: #ff4444;
+            background: rgba(255, 70, 70, 0.12);
+            color: #fff;
+        }
+        /* ─── MANUAL INPUT ─── */
+        .manual {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .manual input {
+            flex: 1;
+            padding: 14px 18px;
+            border-radius: 60px;
+            border: 1px solid rgba(64, 128, 255, 0.25);
+            background: rgba(0, 20, 60, 0.5);
+            color: #e0edff;
+            font-size: 15px;
             outline: none;
-            border-color: #00ff41;
+            transition: 0.2s;
+            min-width: 180px;
         }
-        
-        .log {
-            background: #0a0a0a;
-            border: 1px solid #333;
-            border-radius: 8px;
-            padding: 15px;
-            max-height: 200px;
-            overflow-y: auto;
+        .manual input:focus {
+            border-color: #4080ff;
+            box-shadow: 0 0 0 3px rgba(64, 128, 255, 0.15);
+        }
+        .manual input::placeholder {
+            color: #4a6a9a;
+        }
+        .manual .btn {
+            flex-shrink: 0;
+            padding: 14px 28px;
+        }
+        /* ─── SAVED CODES ─── */
+        .section-title {
+            color: #7aa9ff;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title::before {
+            content: "◈";
+            color: #4080ff;
+        }
+        .code-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .code-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 30, 80, 0.35);
+            border-left: 3px solid #4080ff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            backdrop-filter: blur(4px);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .code-item .code {
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            color: #b6d0ff;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .code-item .meta {
+            font-size: 13px;
+            color: #6a8abf;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .code-item .meta .tag {
+            background: rgba(64, 128, 255, 0.12);
+            padding: 2px 12px;
+            border-radius: 20px;
+            color: #7aa9ff;
             font-size: 12px;
-            margin-top: 15px;
         }
-        .log .time { color: #666; }
-        .log .success { color: #00ff41; }
-        .log .error { color: #ff0044; }
-        
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: #111; }
-        ::-webkit-scrollbar-thumb { background: #00ff41; border-radius: 10px; }
+        .code-item .meta .delete {
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 18px;
+            line-height: 1;
+            transition: 0.2s;
+        }
+        .code-item .meta .delete:hover {
+            color: #ff4444;
+            transform: scale(1.2);
+        }
+        /* ─── ACTIVITY LOG ─── */
+        .log {
+            background: rgba(0, 15, 50, 0.4);
+            border-radius: 16px;
+            padding: 16px 20px;
+            border: 1px solid rgba(64, 128, 255, 0.08);
+        }
+        .log .line {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #6a8abf;
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(64, 128, 255, 0.04);
+        }
+        .log .line .time {
+            color: #4080ff;
+            margin-right: 12px;
+        }
+        .log .line .highlight {
+            color: #7aa9ff;
+        }
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 600px) {
+            .vault { padding: 20px 16px; }
+            .header h1 { font-size: 18px; }
+            .badge { font-size: 11px; padding: 4px 12px; }
+            .grid-4 { grid-template-columns: 1fr 1fr; }
+            .manual { flex-direction: column; }
+            .manual input { min-width: unset; }
+            .code-item { flex-direction: column; align-items: flex-start; }
+        }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <h1>🌌 RISXZZ • OWNER CODE VAULT</h1>
-        <div class="sub">🔐 SECURE CODE STORAGE v2.0</div>
-        <div class="status">🟢 ONLINE • OMEGA MODE</div>
-    </div>
-
-    <!-- CODE GENERATOR -->
-    <div style="margin: 20px 0;">
-        <h3>⚡ GENERATE NEW CODE</h3>
-        <div class="grid-2">
-            <button class="btn" onclick="generateCode('OWNER')">👑 GENERATE OWNER</button>
-            <button class="btn btn-warning" onclick="generateCode('VIP')">⭐ GENERATE VIP</button>
+    <div class="vault" id="app">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🔵 RISXZZ <span>• OWNER CODE VAULT</span></h1>
+            <div class="badge">🟢 OMEGA MODE</div>
         </div>
-        <div class="grid-2">
-            <button class="btn" onclick="generateCode('TRIAL')">🔑 GENERATE TRIAL</button>
-            <button class="btn btn-danger" onclick="clearAll()">🗑️ CLEAR ALL</button>
+
+        <!-- GENERATE -->
+        <div class="grid-4">
+            <button class="btn" @click="generate('OWNER')">🔹 GENERATE OWNER</button>
+            <button class="btn" @click="generate('VIP')">🔸 GENERATE VIP</button>
+            <button class="btn" @click="generate('TRIAL')">🔹 GENERATE TRIAL</button>
+            <button class="btn btn-danger" @click="clearAll">🗑️ CLEAR ALL</button>
         </div>
-    </div>
 
-    <!-- INPUT CUSTOM -->
-    <div style="margin: 10px 0;">
-        <input type="text" id="customInput" placeholder="Atau ketik kode manual disini..." />
-        <button class="btn" onclick="addCustomCode()" style="margin-top:5px;">📥 ADD MANUAL CODE</button>
-    </div>
-
-    <!-- CODE LIST -->
-    <div style="margin: 20px 0;">
-        <h3>📋 SAVED CODES</h3>
-        <div id="codeList"></div>
-    </div>
-
-    <!-- LOG -->
-    <div>
-        <h3>📜 ACTIVITY LOG</h3>
-        <div class="log" id="log">
-            <div><span class="time">[${new Date().toLocaleTimeString()}]</span> <span class="success">✅ SYSTEM INITIALIZED</span></div>
+        <!-- MANUAL INPUT -->
+        <div class="manual">
+            <input type="text" v-model="manualCode" placeholder="Atau ketika kode manual disini..." />
+            <button class="btn" @click="addManual">➕ ADD MANUAL CODE</button>
         </div>
-    </div>
-</div>
 
-<script>
-const STORAGE_KEY = 'risxzz_codes';
-let codes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-
-function saveCodes() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(codes));
-    renderCodes();
-}
-
-function renderCodes() {
-    const container = document.getElementById('codeList');
-    if (codes.length === 0) {
-        container.innerHTML = `<div class="code-box" style="text-align:center;color:#666;">Belum ada code tersimpan</div>`;
-        return;
-    }
-    
-    container.innerHTML = codes.map((code, index) => `
-        <div class="code-box">
-            <div class="label">${code.type} CODE • ${code.status}</div>
-            <div class="value">${code.key}</div>
-            <div style="display:flex;justify-content:space-between;font-size:12px;color:#666;margin-top:5px;">
-                <span>📅 ${code.created}</span>
-                <span>⏳ ${code.expiry || 'NEVER'}</span>
-                <button onclick="deleteCode(${index})" style="background:transparent;border:none;color:#ff0044;cursor:pointer;">🗑️</button>
+        <!-- SAVED CODES -->
+        <div class="section-title">SAVED CODES</div>
+        <div class="code-list">
+            <div class="code-item" v-for="(item, idx) in codes" :key="idx">
+                <span class="code">{{ item.code }}</span>
+                <span class="meta">
+                    <span class="tag">{{ item.type }}</span>
+                    <span>{{ item.date }}</span>
+                    <span>{{ item.expiry }}</span>
+                    <span class="delete" @click="deleteCode(idx)">✕</span>
+                </span>
             </div>
         </div>
-    `).join('');
-}
 
-function generateCode(type) {
-    const prefix = type === 'OWNER' ? 'RISXZZ-OWN' : type === 'VIP' ? 'RISXZZ-VIP' : 'RISXZZ-TRL';
-    const random = Math.random().toString(36).substring(2, 10).toUpperCase();
-    const key = `${prefix}-${random}`;
-    
-    const code = {
-        key: key,
-        type: type,
-        status: 'ACTIVE ✅',
-        created: new Date().toLocaleDateString(),
-        expiry: type === 'TRIAL' ? '24 HOURS' : 'NEVER'
-    };
-    
-    codes.push(code);
-    saveCodes();
-    addLog(`✅ Generated ${type} CODE: ${key}`, 'success');
-}
+        <!-- ACTIVITY LOG -->
+        <div class="section-title">ACTIVITY LOG</div>
+        <div class="log">
+            <div class="line" v-for="log in logs" :key="log.id">
+                <span class="time">[{{ log.time }}]</span>
+                {{ log.text }}
+            </div>
+        </div>
+    </div>
 
-function addCustomCode() {
-    const input = document.getElementById('customInput');
-    const key = input.value.trim().toUpperCase();
-    if (!key) {
-        addLog('❌ Masukkan kode terlebih dahulu!', 'error');
-        return;
-    }
-    
-    const code = {
-        key: key,
-        type: 'CUSTOM',
-        status: 'ACTIVE ✅',
-        created: new Date().toLocaleDateString(),
-        expiry: 'MANUAL'
-    };
-    
-    codes.push(code);
-    saveCodes();
-    addLog(`✅ Added custom code: ${key}`, 'success');
-    input.value = '';
-}
+    <!-- ─── VUE 3 ─── -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        const { createApp, ref, reactive } = Vue;
 
-function deleteCode(index) {
-    const deleted = codes[index];
-    codes.splice(index, 1);
-    saveCodes();
-    addLog(`🗑️ Deleted code: ${deleted.key}`, 'error');
-}
+        createApp({
+            setup() {
+                const manualCode = ref('');
+                const codes = ref([
+                    { code: 'RISXZZ-OWN-WPHNQJXS', type: 'OWNER', date: '1/7/2026', expiry: 'NEVER' },
+                    { code: 'RISXZZVIP-BLUE2026', type: 'VIP', date: '1/7/2026', expiry: 'NEVER' },
+                ]);
+                const logs = ref([
+                    { id: 1, time: '06.20.50', text: 'Deleted code: RISXZZ-OWN-IC11Q6MI' },
+                    { id: 2, time: '06.20.52', text: 'Deleted code: WOI' },
+                    { id: 3, time: '06.20.56', text: 'Generated OWNER CODE: RISXZZ-OWN-WPHNQJXS' },
+                    { id: 4, time: '07.01.00', text: 'System initialized • BLUE THEME' },
+                ]);
 
-function clearAll() {
-    if (confirm('⚠️ Hapus semua code?')) {
-        codes = [];
-        saveCodes();
-        addLog('🗑️ All codes cleared!', 'error');
-    }
-}
+                const generate = (type) => {
+                    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                    let code = `RISXZZ-${type === 'OWNER' ? 'OWN' : type === 'VIP' ? 'VIP' : 'TRIAL'}-`;
+                    for (let i = 0; i < 8; i++) {
+                        code += chars.charAt(Math.floor(Math.random() * chars.length));
+                    }
+                    codes.value.unshift({
+                        code,
+                        type,
+                        date: new Date().toLocaleDateString('id-ID'),
+                        expiry: 'NEVER',
+                    });
+                    logs.value.unshift({
+                        id: Date.now(),
+                        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+                        text: `Generated ${type} CODE: ${code}`,
+                    });
+                };
 
-function addLog(msg, type = 'success') {
-    const log = document.getElementById('log');
-    const time = new Date().toLocaleTimeString();
-    const className = type === 'error' ? 'error' : 'success';
-    log.innerHTML += `<div><span class="time">[${time}]</span> <span class="${className}">${msg}</span></div>`;
-    log.scrollTop = log.scrollHeight;
-}
+                const addManual = () => {
+                    const val = manualCode.value.trim();
+                    if (!val) return;
+                    codes.value.unshift({
+                        code: val,
+                        type: 'MANUAL',
+                        date: new Date().toLocaleDateString('id-ID'),
+                        expiry: 'NEVER',
+                    });
+                    logs.value.unshift({
+                        id: Date.now(),
+                        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+                        text: `Added manual code: ${val}`,
+                    });
+                    manualCode.value = '';
+                };
 
-// INIT
-renderCodes();
-</script>
+                const deleteCode = (idx) => {
+                    const removed = codes.value.splice(idx, 1)[0];
+                    logs.value.unshift({
+                        id: Date.now(),
+                        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+                        text: `Deleted code: ${removed.code}`,
+                    });
+                };
+
+                const clearAll = () => {
+                    if (confirm('Hapus semua kode?')) {
+                        codes.value = [];
+                        logs.value.unshift({
+                            id: Date.now(),
+                            time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+                            text: '🗑️ Cleared all codes',
+                        });
+                    }
+                };
+
+                return {
+                    manualCode,
+                    codes,
+                    logs,
+                    generate,
+                    addManual,
+                    deleteCode,
+                    clearAll,
+                };
+            }
+        }).mount('#app');
+    </script>
 </body>
-          </html>
+</html>
