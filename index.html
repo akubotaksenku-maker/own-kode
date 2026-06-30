@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RISXZZ • OWNER CODE VAULT</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #0a0a0a; 
+            color: #00ff41; 
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            padding: 30px;
+            border: 2px solid #00ff41;
+            border-radius: 15px;
+            background: rgba(0,0,0,0.9);
+            box-shadow: 0 0 50px rgba(0,255,65,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 1px solid #00ff41;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .header h1 { font-size: 28px; text-shadow: 0 0 20px #00ff41; }
+        .header .sub { color: #888; font-size: 12px; }
+        .status { color: #00ff41; animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        
+        .code-box {
+            background: #111;
+            border: 1px solid #00ff41;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 14px;
+            word-break: break-all;
+        }
+        .code-box .label { color: #888; font-size: 11px; text-transform: uppercase; }
+        .code-box .value { color: #00ff41; font-size: 18px; font-weight: bold; margin: 5px 0; }
+        .code-box .expired { color: #ff0044; }
+        .code-box .active { color: #00ff41; }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .btn {
+            background: transparent;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        .btn:hover {
+            background: #00ff41;
+            color: #000;
+            box-shadow: 0 0 30px rgba(0,255,65,0.3);
+        }
+        .btn-danger { border-color: #ff0044; color: #ff0044; }
+        .btn-danger:hover { background: #ff0044; color: #000; }
+        .btn-warning { border-color: #ffaa00; color: #ffaa00; }
+        .btn-warning:hover { background: #ffaa00; color: #000; }
+        
+        input, textarea {
+            background: #111;
+            border: 1px solid #333;
+            color: #00ff41;
+            padding: 10px 15px;
+            border-radius: 8px;
+            width: 100%;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #00ff41;
+        }
+        
+        .log {
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+        .log .time { color: #666; }
+        .log .success { color: #00ff41; }
+        .log .error { color: #ff0044; }
+        
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: #00ff41; border-radius: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🌌 RISXZZ • OWNER CODE VAULT</h1>
+        <div class="sub">🔐 SECURE CODE STORAGE v2.0</div>
+        <div class="status">🟢 ONLINE • OMEGA MODE</div>
+    </div>
+
+    <!-- CODE GENERATOR -->
+    <div style="margin: 20px 0;">
+        <h3>⚡ GENERATE NEW CODE</h3>
+        <div class="grid-2">
+            <button class="btn" onclick="generateCode('OWNER')">👑 GENERATE OWNER</button>
+            <button class="btn btn-warning" onclick="generateCode('VIP')">⭐ GENERATE VIP</button>
+        </div>
+        <div class="grid-2">
+            <button class="btn" onclick="generateCode('TRIAL')">🔑 GENERATE TRIAL</button>
+            <button class="btn btn-danger" onclick="clearAll()">🗑️ CLEAR ALL</button>
+        </div>
+    </div>
+
+    <!-- INPUT CUSTOM -->
+    <div style="margin: 10px 0;">
+        <input type="text" id="customInput" placeholder="Atau ketik kode manual disini..." />
+        <button class="btn" onclick="addCustomCode()" style="margin-top:5px;">📥 ADD MANUAL CODE</button>
+    </div>
+
+    <!-- CODE LIST -->
+    <div style="margin: 20px 0;">
+        <h3>📋 SAVED CODES</h3>
+        <div id="codeList"></div>
+    </div>
+
+    <!-- LOG -->
+    <div>
+        <h3>📜 ACTIVITY LOG</h3>
+        <div class="log" id="log">
+            <div><span class="time">[${new Date().toLocaleTimeString()}]</span> <span class="success">✅ SYSTEM INITIALIZED</span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'risxzz_codes';
+let codes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+function saveCodes() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(codes));
+    renderCodes();
+}
+
+function renderCodes() {
+    const container = document.getElementById('codeList');
+    if (codes.length === 0) {
+        container.innerHTML = `<div class="code-box" style="text-align:center;color:#666;">Belum ada code tersimpan</div>`;
+        return;
+    }
+    
+    container.innerHTML = codes.map((code, index) => `
+        <div class="code-box">
+            <div class="label">${code.type} CODE • ${code.status}</div>
+            <div class="value">${code.key}</div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#666;margin-top:5px;">
+                <span>📅 ${code.created}</span>
+                <span>⏳ ${code.expiry || 'NEVER'}</span>
+                <button onclick="deleteCode(${index})" style="background:transparent;border:none;color:#ff0044;cursor:pointer;">🗑️</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function generateCode(type) {
+    const prefix = type === 'OWNER' ? 'RISXZZ-OWN' : type === 'VIP' ? 'RISXZZ-VIP' : 'RISXZZ-TRL';
+    const random = Math.random().toString(36).substring(2, 10).toUpperCase();
+    const key = `${prefix}-${random}`;
+    
+    const code = {
+        key: key,
+        type: type,
+        status: 'ACTIVE ✅',
+        created: new Date().toLocaleDateString(),
+        expiry: type === 'TRIAL' ? '24 HOURS' : 'NEVER'
+    };
+    
+    codes.push(code);
+    saveCodes();
+    addLog(`✅ Generated ${type} CODE: ${key}`, 'success');
+}
+
+function addCustomCode() {
+    const input = document.getElementById('customInput');
+    const key = input.value.trim().toUpperCase();
+    if (!key) {
+        addLog('❌ Masukkan kode terlebih dahulu!', 'error');
+        return;
+    }
+    
+    const code = {
+        key: key,
+        type: 'CUSTOM',
+        status: 'ACTIVE ✅',
+        created: new Date().toLocaleDateString(),
+        expiry: 'MANUAL'
+    };
+    
+    codes.push(code);
+    saveCodes();
+    addLog(`✅ Added custom code: ${key}`, 'success');
+    input.value = '';
+}
+
+function deleteCode(index) {
+    const deleted = codes[index];
+    codes.splice(index, 1);
+    saveCodes();
+    addLog(`🗑️ Deleted code: ${deleted.key}`, 'error');
+}
+
+function clearAll() {
+    if (confirm('⚠️ Hapus semua code?')) {
+        codes = [];
+        saveCodes();
+        addLog('🗑️ All codes cleared!', 'error');
+    }
+}
+
+function addLog(msg, type = 'success') {
+    const log = document.getElementById('log');
+    const time = new Date().toLocaleTimeString();
+    const className = type === 'error' ? 'error' : 'success';
+    log.innerHTML += `<div><span class="time">[${time}]</span> <span class="${className}">${msg}</span></div>`;
+    log.scrollTop = log.scrollHeight;
+}
+
+// INIT
+renderCodes();
+</script>
+</body>
+          </html>
